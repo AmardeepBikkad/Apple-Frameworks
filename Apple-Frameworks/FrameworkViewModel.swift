@@ -6,3 +6,13 @@
 //
 
 import Foundation
+import Combine
+
+final class FrameworkViewModel: ObservableObject {
+    var selectedFramework: Framework? {
+        didSet {
+            shouldShowDetailsView = true
+        }
+    }
+    @Published var shouldShowDetailsView = false
+}
