@@ -8,27 +8,26 @@
 import SwiftUI
 
 struct FrameworkGridView: View {
-    let columns: [GridItem] = [GridItem(.flexible()),
-                                GridItem(.flexible()),
-                                GridItem(.flexible())]
     @StateObject var viewModel = FrameworkViewModel()
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
-                LazyVGrid(columns: columns) {
+                LazyVGrid(columns: viewModel.columns) {
                     ForEach(MockData.frameworks) { framework in
-                        FrameworkTileView(name: framework.name, image: framework.imageName)
-                            .onTapGesture {
-                                viewModel.selectedFramework = framework
-                            }
+                        NavigationLink(value: framework) {
+                            FrameworkTileView(name: framework.name, image: framework.imageName)
+                        }
                     }
                 }
             }
             .navigationTitle("🍎 Frameworks")
-            .sheet(isPresented: $viewModel.shouldShowDetailsView) {
-                FrameworksDetailView(framework: viewModel.selectedFramework!, shouldShowDetailsView: $viewModel.shouldShowDetailsView)
+            .navigationDestination(for: Framework.self) { framework in
+                FrameworksDetailView(framework: framework)
             }
+//            .sheet(isPresented: $viewModel.shouldShowDetailsView) {
+//                FrameworksDetailView(framework: viewModel.selectedFramework!, shouldShowDetailsView: $viewModel.shouldShowDetailsView)
+//            }
         }
         
     }

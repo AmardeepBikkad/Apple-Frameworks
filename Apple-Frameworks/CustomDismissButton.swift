@@ -8,11 +8,24 @@
 import SwiftUI
 
 struct CustomDismissButton: View {
+    @Binding var shouldShowDetailsView: Bool
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack {
+            Spacer()
+            Button {
+                shouldShowDetailsView = false
+            } label: {
+                Image(systemName: "xmark")
+                    .foregroundStyle(Color(.label))
+                    .frame(width: 44, height: 44)
+                    .imageScale(.large)
+            }
+            .padding(.leading)
+        }
     }
 }
 
 #Preview {
-    CustomDismissButton()
+    CustomDismissButton(shouldShowDetailsView: .constant(false))
 }

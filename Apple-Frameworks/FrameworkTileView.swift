@@ -21,6 +21,7 @@ struct FrameworkTileView: View {
                 .font(.system(size: 25, weight: .semibold, design: .rounded))
                 .scaledToFit()
                 .minimumScaleFactor(0.5)
+                .foregroundStyle(Color(.label))
         }
     }
 }

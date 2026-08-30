@@ -7,12 +7,10 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 final class FrameworkViewModel: ObservableObject {
-    var selectedFramework: Framework? {
-        didSet {
-            shouldShowDetailsView = true
-        }
-    }
-    @Published var shouldShowDetailsView = false
+    let columns: [GridItem] = [GridItem(.flexible()),
+                                GridItem(.flexible()),
+                                GridItem(.flexible())]
 }

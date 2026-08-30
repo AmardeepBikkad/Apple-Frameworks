@@ -9,24 +9,10 @@ import SwiftUI
 
 struct FrameworksDetailView: View {
     var framework: Framework
-    @Binding var shouldShowDetailsView: Bool
     @State private var isShowingSafariView: Bool = false
     
     var body: some View {
         VStack {
-            HStack {
-                Spacer()
-                Button {
-                    shouldShowDetailsView = false
-                } label: {
-                    Image(systemName: "xmark")
-                        .foregroundStyle(Color(.label))
-                        .frame(width: 44, height: 44)
-                        .imageScale(.large)
-                }
-                .padding(.leading)
-            }
-            Spacer()
             FrameworkTileView(name: framework.name, image: framework.imageName)
             Text(framework.description)
                 .font(.system(size: 18))
@@ -50,5 +36,5 @@ struct FrameworksDetailView: View {
 }
 
 #Preview {
-    FrameworksDetailView(framework: MockData.sampleFramework, shouldShowDetailsView: .constant(false))
+    FrameworksDetailView(framework: MockData.sampleFramework)
 }
